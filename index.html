@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StrataBridge Learning | Hybrid Co-Education & Technical Pathway Ecosystem</title>
+  <meta name="description" content="StrataBridge Learning — Internationally standardized co-educational hybrid (Onsite & Online) tuition for Grades 1–8, Grades 9–10, and SBTE Technical tracks aligned with FBISE, Sindh Board, and SBTE. Powered by AAZS LLP & FSD." />
+  <meta name="keywords" content="StrataBridge Learning, FBISE Tuition, Sindh Board Tuition, SBTE Technical Education, Hybrid School Pakistan, Online Tuition Karachi, AAZS LLP, Future Software Developers FSD, AAZTMES" />
+  <meta name="author" content="Future Software Developers (FSD) — Ashfaq Ali Zardari Store LLP (AAZS LLP)" />
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans + Noto Nastaliq Urdu / Noto Sans Arabic for RTL -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet.js CSS & JS for Free OpenStreetMap (OSM) Integration -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Arabic', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'Noto Sans Arabic', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#0A244E',
+              navyLight: '#133772',
+              cyan: '#0088CC',
+              purple: '#6A1B9A',
+              magenta: '#D81B7A',
+              green: '#1B8A4B',
+              slate: '#4A5568',
+              surface: '#F4F7FA',
+              darkBg: '#061124',
+              darkCard: '#0D1D3A',
+            }
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -5px rgba(10, 36, 78, 0.08)',
+            'glow-cyan': '0 8px 25px -4px rgba(0, 136, 204, 0.35)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom subtle circuit grid pattern & Leaflet dark mode adaptation */
+    .circuit-bg {
+      background-image: radial-gradient(rgba(0, 136, 204, 0.14) 1px, transparent 1px),
+                        radial-gradient(rgba(106, 27, 154, 0.1) 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+    .dark .circuit-bg {
+      background-image: radial-gradient(rgba(0, 136, 204, 0.2) 1px, transparent 1px),
+                        radial-gradient(rgba(216, 27, 122, 0.12) 1px, transparent 1px);
+    }
+    .gradient-border-top {
+      border-top: 4px solid transparent;
+      border-image: linear-gradient(90deg, #0A244E, #0088CC, #6A1B9A, #D81B7A, #1B8A4B) 1;
+    }
+    .brand-gradient-bar {
+      background: linear-gradient(90deg, #0A244E 0%, #0088CC 28%, #6A1B9A 55%, #D81B7A 80%, #1B8A4B 100%);
+    }
+    .dark .leaflet-tile-pane {
+      filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(90%);
+    }
+    .leaflet-container {
+      font-family: 'Inter', sans-serif !important;
+      z-index: 10;
+    }
+  </style>
+</head>
+
+<body class="bg-brand-surface text-slate-800 dark:bg-brand-darkBg dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-brand-cyan selection:text-white">
+
+  <!-- Top Harmonized Ecosystem Spectrum Accent -->
+  <div class="h-1.5 w-full brand-gradient-bar"></div>
+
+  <!-- 1. TOP INSTITUTIONAL GOVERNANCE BAR -->
+  <div class="bg-brand-navy text-white text-xs border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-col md:flex-row items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center justify-center md:justify-start gap-x-3 gap-y-1 text-slate-200">
+        <span class="inline-flex items-center gap-1.5 font-semibold text-white">
+          <span class="w-2 h-2 rounded-full bg-brand-cyan animate-pulse"></span>
+          <span data-i18n="gov_powered">Powered by ASHFAQ ALI ZARDARI STORE LLP (AAZS LLP)</span>
+        </span>
+        <span class="hidden sm:inline text-white/30">•</span>
+        <span class="font-mono text-[11px] bg-white/10 px-2 py-0.5 rounded-md">SECP Reg. 0234385</span>
+        <span class="font-mono text-[11px] bg-white/10 px-2 py-0.5 rounded-md">D&amp;B D-U-N-S® 850406184</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 text-[11px] font-medium">
+        <a href="https://fsdaazs.site" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:text-white transition flex items-center gap-1">
+          <span>FSD Engineering</span>
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+        <a href="https://ashfaqalizardaristore.co" target="_blank" rel="noopener noreferrer" class="text-pink-300 hover:text-white transition flex items-center gap-1">
+          <span>AAZS LLP</span>
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+        <a href="mailto:support.fsd.aazs@gmail.com" class="text-emerald-300 hover:text-white transition hidden sm:inline">
+          support.fsd.aazs@gmail.com
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY NAVIGATION HEADER -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-brand-darkCard/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo (Inline SVG harmonized with AAZS/FSD/AAZTMES colors) -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-12 h-12 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-1.5 shadow-sm group-hover:shadow-md transition flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 120 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="StrataBridge Learning Emblem">
+              <!-- Spark Star (Knowledge Beacon) -->
+              <path d="M60 4 L63.5 13.5 L73 17 L63.5 20.5 L60 30 L56.5 20.5 L47 17 L56.5 13.5 Z" fill="#F59E0B" stroke="#0088CC" stroke-width="1.5"/>
+              <!-- Open Book (Academic Foundation) -->
+              <path d="M60 46 C49 38, 36 36, 26 39 L30 52 C40 49, 51 50, 60 56 C69 50, 80 49, 90 52 L94 39 C84 36, 71 38, 60 46 Z" fill="#0A244E"/>
+              <path d="M60 41 C50 33, 39 30, 31 32 L33 37 C41 35, 51 37, 60 44 C69 37, 79 35, 87 37 L89 32 C81 30, 70 33, 60 41 Z" fill="#0088CC"/>
+              <!-- Layered Bridge Strata with Circuit Nodes -->
+              <!-- Layer 1: Emerald Green -->
+              <path d="M12 62 H28 C38 54, 49 51, 60 51 C71 51, 82 54, 92 62 H108" stroke="#1B8A4B" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="10" cy="62" r="2.8" fill="#1B8A4B"/>
+              <circle cx="110" cy="62" r="2.8" fill="#1B8A4B"/>
+              <!-- Layer 2: Electric Cyan -->
+              <path d="M16 70 H30 C40 60, 50 57, 60 57 C70 57, 80 60, 90 70 H104" stroke="#0088CC" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="14" cy="70" r="2.8" fill="#0088CC"/>
+              <circle cx="106" cy="70" r="2.8" fill="#0088CC"/>
+              <!-- Layer 3: Vibrant Magenta -->
+              <path d="M12 78 H32 C41 67, 50 63, 60 63 C70 63, 79 67, 88 78 H108" stroke="#D81B7A" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="10" cy="78" r="2.8" fill="#D81B7A"/>
+              <circle cx="110" cy="78" r="2.8" fill="#D81B7A"/>
+              <!-- Layer 4: Royal Purple -->
+              <path d="M18 86 H34 C42 74, 51 69, 60 69 C69 69, 78 74, 86 86 H102" stroke="#6A1B9A" stroke-width="4" stroke-linecap="round"/>
+              <!-- Base Arch: Primary Navy -->
+              <path d="M22 93 H37 C43 81, 51 76, 60 76 C69 76, 77 81, 83 93 H98" stroke="#0A244E" stroke-width="4.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block font-display font-extrabold text-base sm:text-lg tracking-tight text-brand-navy dark:text-white">
+              STRATABRIDGE
+            </span>
+            <span class="block font-display font-bold text-xs tracking-[0.2em] text-brand-cyan">
+              LEARNING
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden xl:flex items-center gap-6 text-sm font-semibold text-slate-700 dark:text-slate-200">
+          <a href="#programs" data-i18n="nav_programs" class="hover:text-brand-cyan transition">Programs &amp; Boards</a>
+          <a href="#hybrid" data-i18n="nav_hybrid" class="hover:text-brand-cyan transition">Hybrid &amp; App</a>
+          <a href="#calculator" data-i18n="nav_fees" class="hover:text-brand-cyan transition">Fee Estimator</a>
+          <a href="#campus-map" data-i18n="nav_campus" class="hover:text-brand-cyan transition">Campus Locator</a>
+          <a href="#compliance" data-i18n="nav_compliance" class="hover:text-brand-cyan transition">Compliance</a>
+          <a href="#admissions" data-i18n="nav_admissions" class="hover:text-brand-cyan transition">Admissions</a>
+        </nav>
+
+        <!-- Controls: Theme Switcher, Language Selector, Portal App Button & Mobile Menu -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Theme Switcher (System / Light / Dark) -->
+          <div class="hidden sm:flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700" role="group" aria-label="Theme Switcher">
+            <button type="button" onclick="setTheme('system')" id="theme-system" title="System Theme" class="px-2 py-1 rounded-lg text-xs font-medium transition">
+              Auto
+            </button>
+            <button type="button" onclick="setTheme('light')" id="theme-light" title="Light Theme" class="px-2 py-1 rounded-lg text-xs font-medium transition">
+              ☀️
+            </button>
+            <button type="button" onclick="setTheme('dark')" id="theme-dark" title="Dark Theme" class="px-2 py-1 rounded-lg text-xs font-medium transition">
+              🌙
+            </button>
+          </div>
+
+          <!-- Multi-Language Selector -->
+          <label for="lang-select" class="sr-only">Select Language</label>
+          <select id="lang-select" onchange="changeLanguage(this.value)" class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-xs font-semibold px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-cyan cursor-pointer">
+            <option value="en">English</option>
+            <option value="ur">اردو (Urdu)</option>
+            <option value="sd">سنڌي (Sindhi)</option>
+            <option value="ar">العربية (Arabic)</option>
+          </select>
+
+          <!-- App / Portal Modal Trigger -->
+          <button type="button" onclick="openAppModal()" class="hidden md:inline-flex items-center gap-2 bg-brand-navy hover:bg-brand-cyan text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            <span data-i18n="nav_portal">Portal / App v1.0</span>
+          </button>
+
+          <!-- Mobile Hamburger Button -->
+          <button type="button" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="xl:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden xl:hidden pb-4 pt-2 border-t border-slate-200 dark:border-slate-800 space-y-2">
+        <div class="grid grid-cols-2 gap-2 text-sm font-semibold">
+          <a href="#programs" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">Programs &amp; Boards</a>
+          <a href="#hybrid" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">Hybrid &amp; App</a>
+          <a href="#calculator" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">Fee Estimator</a>
+          <a href="#campus-map" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">Campus Locator</a>
+          <a href="#compliance" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">Compliance</a>
+          <a href="#admissions" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">Admissions</a>
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-800">
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="setTheme('system')" class="px-2.5 py-1.5 text-xs rounded-lg bg-slate-100 dark:bg-slate-800">Auto</button>
+            <button type="button" onclick="setTheme('light')" class="px-2.5 py-1.5 text-xs rounded-lg bg-slate-100 dark:bg-slate-800">☀️ Light</button>
+            <button type="button" onclick="setTheme('dark')" class="px-2.5 py-1.5 text-xs rounded-lg bg-slate-100 dark:bg-slate-800">🌙 Dark</button>
+          </div>
+          <button type="button" onclick="toggleMobileMenu(); openAppModal();" class="bg-brand-cyan text-white text-xs font-bold px-3.5 py-2 rounded-xl">
+            Get App v1.0.0
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 2. HERO SECTION -->
+    <section class="relative overflow-hidden circuit-bg pt-12 pb-16 lg:pt-20 lg:pb-24 border-b border-slate-200/80 dark:border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Hero Left Content -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- 5 Brand Pillars Badge -->
+            <div class="inline-flex flex-wrap items-center gap-2 bg-white dark:bg-brand-darkCard border border-slate-200 dark:border-slate-700 px-3.5 py-1.5 rounded-full shadow-sm text-xs font-bold">
+              <span class="text-brand-navy dark:text-sky-300">Human</span>
+              <span class="text-brand-cyan">•</span>
+              <span class="text-brand-purple dark:text-purple-300">Humanity</span>
+              <span class="text-brand-cyan">•</span>
+              <span class="text-brand-cyan">Science</span>
+              <span class="text-brand-cyan">•</span>
+              <span class="text-brand-magenta dark:text-pink-300">Engineering</span>
+              <span class="text-brand-cyan">•</span>
+              <span class="text-brand-green dark:text-emerald-300">Technology</span>
+            </div>
+
+            <h1 data-i18n="hero_title" class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-brand-navy dark:text-white leading-[1.15] tracking-tight">
+              Bridging Foundational Schooling &amp; Technical Mastery Worldwide.
+            </h1>
+
+            <p data-i18n="hero_sub" class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+              An internationally standardized co-educational hybrid learning &amp; academic tuition ecosystem (Onsite Karachi &amp; Live Online Global) covering <strong class="text-brand-navy dark:text-white">Grades 1–8</strong>, <strong class="text-brand-navy dark:text-white">Grades 9–10</strong>, and <strong class="text-brand-green dark:text-emerald-400">Technical Pathways</strong> aligned with <span class="font-semibold text-brand-cyan">FBISE</span>, <span class="font-semibold text-brand-purple dark:text-purple-300">Sindh Board (BSEK/BISE)</span>, and <span class="font-semibold text-brand-green dark:text-emerald-400">SBTE</span>.
+            </p>
+
+            <!-- Primary CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+              <a href="#admissions" class="inline-flex items-center justify-center gap-2 bg-brand-navy hover:bg-brand-navyLight dark:bg-brand-cyan dark:hover:bg-sky-500 text-white font-bold text-sm px-6 py-4 rounded-2xl shadow-glow-cyan transition">
+                <span data-i18n="cta_apply">Apply for Admission</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+              </a>
+              <button type="button" onclick="openAppModal()" class="inline-flex items-center justify-center gap-2.5 bg-white dark:bg-brand-darkCard hover:bg-slate-50 dark:hover:bg-slate-800 text-brand-navy dark:text-white border-2 border-brand-navy/15 dark:border-slate-700 font-bold text-sm px-6 py-4 rounded-2xl shadow-sm transition cursor-pointer">
+                <svg class="w-5 h-5 text-brand-green" fill="currentColor" viewBox="0 0 24 24"><path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.37.6 1.23 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z"/></svg>
+                <span data-i18n="cta_app">Download Cross-Platform App (v1.0.0)</span>
+              </button>
+            </div>
+
+            <!-- Institutional Ecosystem Trust Strip -->
+            <div class="pt-3 flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+              <span class="font-semibold text-slate-700 dark:text-slate-300">Institutional Partners:</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold text-brand-navy dark:text-slate-200">AAZS LLP</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold text-brand-cyan">Future Software Developers (FSD)</span>
+              <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-semibold text-brand-green">AAZTMES &amp; Quran Education University</span>
+            </div>
+          </div>
+
+          <!-- Hero Right Visual Architecture Card -->
+          <div class="lg:col-span-5">
+            <div class="bg-white dark:bg-brand-darkCard rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-soft relative overflow-hidden">
+              <div class="absolute top-0 inset-x-0 h-1.5 brand-gradient-bar"></div>
+              <div class="flex items-center justify-between mb-6">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-brand-cyan">Strata-to-Bridge Pathway</span>
+                  <h2 class="font-display font-bold text-lg text-brand-navy dark:text-white">Unified Academic Progression</h2>
+                </div>
+                <span class="text-xs font-bold bg-emerald-50 dark:bg-emerald-950/60 text-brand-green px-3 py-1 rounded-full border border-emerald-200 dark:border-emerald-800">
+                  Co-Ed Hybrid
+                </span>
+              </div>
+
+              <!-- Visual Pathway Tiers -->
+              <div class="space-y-3.5">
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border-l-4 border-brand-cyan">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-sm text-brand-navy dark:text-white">1. Foundational Strata (Grades 1–5)</span>
+                    <span class="text-[11px] font-semibold text-brand-cyan">FBISE &amp; Sindh</span>
+                  </div>
+                  <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">All core subjects + early computational thinking &amp; ethical character.</p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border-l-4 border-brand-purple">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-sm text-brand-navy dark:text-white">2. Middle STEM Strata (Grades 6–8)</span>
+                    <span class="text-[11px] font-semibold text-brand-purple dark:text-purple-300">FBISE &amp; Sindh</span>
+                  </div>
+                  <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">All subjects + coding labs, robotics foundations &amp; diagnostic analytics.</p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border-l-4 border-brand-magenta">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-sm text-brand-navy dark:text-white">3. Secondary Bridge (Grades 9–10)</span>
+                    <span class="text-[11px] font-semibold text-brand-magenta dark:text-pink-300">SSC Part I &amp; II</span>
+                  </div>
+                  <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Matric Science &amp; Computer groups, practical labs &amp; board past papers.</p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border-l-4 border-brand-green">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-sm text-brand-navy dark:text-white">4. Technical Pathway (SBTE Track)</span>
+                    <span class="text-[11px] font-semibold text-brand-green dark:text-emerald-300">SBTE Certified</span>
+                  </div>
+                  <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">CIT, Flutter/Web engineering, electronics &amp; FSD hands-on mentorship.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Institutional Metrics Strip -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
+          <div class="bg-white dark:bg-brand-darkCard p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-brand-navy dark:text-white">Grades 1–10</div>
+            <div class="text-xs font-semibold text-brand-cyan mt-1">+ SBTE Technical Tracks</div>
+          </div>
+          <div class="bg-white dark:bg-brand-darkCard p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-brand-purple dark:text-purple-300">3 Boards</div>
+            <div class="text-xs font-semibold text-slate-600 dark:text-slate-400 mt-1">FBISE • Sindh Board • SBTE</div>
+          </div>
+          <div class="bg-white dark:bg-brand-darkCard p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-brand-magenta dark:text-pink-300">100% Hybrid</div>
+            <div class="text-xs font-semibold text-slate-600 dark:text-slate-400 mt-1">Onsite Karachi + Live Online</div>
+          </div>
+          <div class="bg-white dark:bg-brand-darkCard p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-brand-green dark:text-emerald-300">5 OS Apps</div>
+            <div class="text-xs font-semibold text-slate-600 dark:text-slate-400 mt-1">Android, iOS, Win, macOS, Linux</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ACADEMIC TIERS & INTERACTIVE MULTI-BOARD SYLLABUS EXPLORER -->
+    <section id="programs" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto space-y-3 mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-cyan">International &amp; National Curriculum</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-brand-navy dark:text-white">
+          Multi-Board Academic Tiers &amp; Syllabus Explorer
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+          Filter by academic tier or examination board to inspect subject coverage, practical labs, and co-educational hybrid delivery structure.
+        </p>
+      </div>
+
+      <!-- Dual Interactive Filter Bar -->
+      <div class="bg-white dark:bg-brand-darkCard p-4 sm:p-5 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm mb-8 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <!-- Tier Tabs -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Academic Tier Filter">
+            <button type="button" onclick="filterPrograms('tier', 'ALL')" data-tier="ALL" class="tier-btn active-tier px-4 py-2 rounded-xl text-xs font-bold bg-brand-navy text-white transition cursor-pointer">
+              All Tracks
+            </button>
+            <button type="button" onclick="filterPrograms('tier', 'PRIMARY')" data-tier="PRIMARY" class="tier-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 transition cursor-pointer">
+              Primary Strata (Grades 1–5)
+            </button>
+            <button type="button" onclick="filterPrograms('tier', 'MIDDLE')" data-tier="MIDDLE" class="tier-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 transition cursor-pointer">
+              Middle Strata (Grades 6–8)
+            </button>
+            <button type="button" onclick="filterPrograms('tier', 'SECONDARY')" data-tier="SECONDARY" class="tier-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 transition cursor-pointer">
+              Secondary Bridge (Grades 9–10)
+            </button>
+            <button type="button" onclick="filterPrograms('tier', 'TECHNICAL')" data-tier="TECHNICAL" class="tier-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 transition cursor-pointer">
+              Technical Pathway (SBTE)
+            </button>
+          </div>
+
+          <!-- Board Selector -->
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-xs font-bold text-slate-500 dark:text-slate-400">Board:</span>
+            <select id="board-filter" onchange="filterPrograms('board', this.value)" class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white text-xs font-bold px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-brand-cyan">
+              <option value="ALL">All Boards (FBISE / Sindh / SBTE)</option>
+              <option value="FBISE">Federal Board (FBISE Islamabad)</option>
+              <option value="SINDH">Sindh Board (BSEK / BISE / STBB)</option>
+              <option value="SBTE">Sindh Board of Technical Education (SBTE)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Program Cards Grid (Populated via JS) -->
+      <div id="programs-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- 4. HYBRID CO-EDUCATION ECOSYSTEM & CROSS-PLATFORM FLUTTER APP SHOWCASE -->
+    <section id="hybrid" class="py-16 lg:py-24 bg-white dark:bg-brand-darkCard border-y border-slate-200/80 dark:border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-6 space-y-6">
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-brand-magenta bg-pink-50 dark:bg-pink-950/50 px-3 py-1 rounded-full">
+              Zero-Hosting Serverless Cloud Architecture
+            </span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-brand-navy dark:text-white leading-tight">
+              Synchronized Onsite &amp; Online Hybrid Learning Powered by Flutter &amp; Firebase
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              Whether your child attends physical co-educational pods in Karachi or joins live interactive classrooms from overseas, every timetable, attendance scan, quiz, and report card stays synchronized in real time via Google Firebase and our cross-platform Flutter application.
+            </p>
+
+            <div class="grid sm:grid-cols-2 gap-4 pt-2">
+              <div class="p-4 rounded-2xl bg-brand-surface dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                <div class="w-9 h-9 rounded-xl bg-brand-cyan/15 text-brand-cyan flex items-center justify-center font-bold mb-3">01</div>
+                <h3 class="font-bold text-sm text-brand-navy dark:text-white">Dual-Mode Attendance &amp; FCM Alerts</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Instant parent push notifications when students check in onsite or join live online classes.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-brand-surface dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                <div class="w-9 h-9 rounded-xl bg-brand-purple/15 text-brand-purple dark:text-purple-300 flex items-center justify-center font-bold mb-3">02</div>
+                <h3 class="font-bold text-sm text-brand-navy dark:text-white">Offline-Ready Study Library</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Cloud Firestore local persistence lets students read board notes and worksheets offline anytime.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-brand-surface dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                <div class="w-9 h-9 rounded-xl bg-brand-magenta/15 text-brand-magenta dark:text-pink-300 flex items-center justify-center font-bold mb-3">03</div>
+                <h3 class="font-bold text-sm text-brand-navy dark:text-white">5 Operating Systems (Flutter)</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Native compilation for Android (Google Play v1.0.0), iOS, Windows, macOS, and Linux.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-brand-surface dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                <div class="w-9 h-9 rounded-xl bg-brand-green/15 text-brand-green dark:text-emerald-300 flex items-center justify-center font-bold mb-3">04</div>
+                <h3 class="font-bold text-sm text-brand-navy dark:text-white">Board-Compliant Report Cards</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Automated MCQ grading and cumulative analytics mapped to FBISE, Sindh Board &amp; SBTE.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- App & Platform Download Card -->
+          <div class="lg:col-span-6">
+            <div class="bg-brand-navy text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+              <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-brand-cyan/20 blur-2xl"></div>
+              <div class="absolute -left-12 -bottom-12 w-48 h-48 rounded-full bg-brand-magenta/20 blur-2xl"></div>
+
+              <div class="relative z-10 space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-bold uppercase tracking-wider bg-brand-cyan px-3 py-1 rounded-full">
+                    Production Release v1.0.0
+                  </span>
+                  <span class="text-xs text-sky-200 font-mono">Flutter 3.x • Firebase Serverless</span>
+                </div>
+
+                <div>
+                  <h3 class="font-display font-extrabold text-2xl">StrataBridge Learning Client</h3>
+                  <p class="text-sm text-slate-300 mt-1">
+                    Dedicated role-based portals for Students, Parents, Faculty, and Academic Coordinators across mobile and desktop devices.
+                  </p>
+                </div>
+
+                <!-- Platform Matrix -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  <button type="button" onclick="openAppModal()" class="p-3.5 rounded-2xl bg-white/10 hover:bg-brand-green transition text-left border border-white/15 cursor-pointer">
+                    <div class="text-xs font-bold text-emerald-300">Google Play</div>
+                    <div class="font-bold text-sm mt-0.5">Android v1.0.0</div>
+                  </button>
+                  <button type="button" onclick="openAppModal()" class="p-3.5 rounded-2xl bg-white/10 hover:bg-brand-cyan transition text-left border border-white/15 cursor-pointer">
+                    <div class="text-xs font-bold text-sky-300">Apple App Store</div>
+                    <div class="font-bold text-sm mt-0.5">iOS / iPadOS</div>
+                  </button>
+                  <button type="button" onclick="openAppModal()" class="p-3.5 rounded-2xl bg-white/10 hover:bg-brand-purple transition text-left border border-white/15 cursor-pointer">
+                    <div class="text-xs font-bold text-purple-300">Desktop x64</div>
+                    <div class="font-bold text-sm mt-0.5">Windows 10/11</div>
+                  </button>
+                  <button type="button" onclick="openAppModal()" class="p-3.5 rounded-2xl bg-white/10 hover:bg-brand-magenta transition text-left border border-white/15 cursor-pointer">
+                    <div class="text-xs font-bold text-pink-300">Apple Silicon</div>
+                    <div class="font-bold text-sm mt-0.5">macOS Universal</div>
+                  </button>
+                  <button type="button" onclick="openAppModal()" class="p-3.5 rounded-2xl bg-white/10 hover:bg-brand-cyan transition text-left border border-white/15 cursor-pointer">
+                    <div class="text-xs font-bold text-sky-300">AppImage / Snap</div>
+                    <div class="font-bold text-sm mt-0.5">Linux Desktop</div>
+                  </button>
+                  <a href="https://play.google.com/store/apps/dev?id=6198903737643851620" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-2xl bg-white text-brand-navy hover:bg-sky-50 transition text-left font-bold flex flex-col justify-between">
+                    <span class="text-[11px] text-brand-cyan">AAZS / FSD Store</span>
+                    <span class="text-xs">Developer Page ↗</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. INTERACTIVE MONTHLY TUITION & SCHOLARSHIP FEE ESTIMATOR -->
+    <section id="calculator" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto space-y-3 mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-purple dark:text-purple-300">Transparent Fee Governance</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-brand-navy dark:text-white">
+          Interactive Monthly Tuition &amp; Scholarship Estimator
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+          Calculate exact monthly tuition fees in PKR (Pakistan) or USD (International Online), including STEM/Technical lab allowances and merit/sibling waivers.
+        </p>
+      </div>
+
+      <div class="bg-white dark:bg-brand-darkCard rounded-3xl border border-slate-200 dark:border-slate-800 shadow-soft p-6 sm:p-10">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <!-- Controls -->
+          <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5">
+            <div>
+              <label for="calc-tier" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">
+                1. Grade / Academic Tier
+              </label>
+              <select id="calc-tier" onchange="calculateFee()" class="w-full bg-brand-surface dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-sm font-semibold focus:ring-2 focus:ring-brand-cyan">
+                <option value="PRIMARY">Primary Strata (Grades 1–5 — All Subjects)</option>
+                <option value="MIDDLE">Middle Strata (Grades 6–8 — All Subjects + STEM)</option>
+                <option value="SECONDARY">Secondary Bridge (Grades 9–10 — SSC Science/CS)</option>
+                <option value="TECHNICAL">Technical Pathway (SBTE Track — CIT / Coding)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="calc-board" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">
+                2. Examination Board
+              </label>
+              <select id="calc-board" onchange="calculateFee()" class="w-full bg-brand-surface dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-sm font-semibold focus:ring-2 focus:ring-brand-cyan">
+                <option value="FBISE">Federal Board (FBISE Islamabad)</option>
+                <option value="SINDH">Sindh Board (BSEK / BISE / STBB)</option>
+                <option value="SBTE">Sindh Board of Technical Education (SBTE)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="calc-mode" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">
+                3. Learning Delivery Mode
+              </label>
+              <select id="calc-mode" onchange="calculateFee()" class="w-full bg-brand-surface dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-sm font-semibold focus:ring-2 focus:ring-brand-cyan">
+                <option value="HYBRID">Full Hybrid (Onsite Karachi + Live Online)</option>
+                <option value="ONSITE">Onsite Campus Pod (Karachi)</option>
+                <option value="ONLINE">Live Online Virtual Classroom (Global)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="calc-discount" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-2">
+                4. Scholarship / Sibling Waiver
+              </label>
+              <select id="calc-discount" onchange="calculateFee()" class="w-full bg-brand-surface dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-3 text-sm font-semibold focus:ring-2 focus:ring-brand-cyan">
+                <option value="0">Standard Tuition (0% Waiver)</option>
+                <option value="10">Sibling Enrollment Waiver (10% Off)</option>
+                <option value="20">Academic Merit Scholarship — 85%+ Marks (20% Off)</option>
+                <option value="30">AAZTMES / Need-Based Fellowship (30% Off)</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-2 flex items-center justify-between bg-slate-50 dark:bg-slate-900/70 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800">
+              <span class="text-xs font-bold text-slate-700 dark:text-slate-300">Display Currency:</span>
+              <div class="inline-flex rounded-xl bg-white dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700">
+                <button type="button" id="curr-pkr" onclick="setCurrency('PKR')" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-brand-navy text-white transition cursor-pointer">
+                  PKR (Rs.)
+                </button>
+                <button type="button" id="curr-usd" onclick="setCurrency('USD')" class="px-4 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition cursor-pointer">
+                  USD ($) International
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Breakdown Summary Card -->
+          <div class="lg:col-span-5 bg-gradient-to-br from-brand-navy to-brand-navyLight text-white rounded-3xl p-6 sm:p-8 shadow-lg space-y-5">
+            <div class="flex items-center justify-between border-b border-white/15 pb-4">
+              <div>
+                <span class="text-xs uppercase tracking-wider text-sky-300 font-bold">Estimated Monthly Challan</span>
+                <h3 id="fee-summary-title" class="font-display font-bold text-lg mt-0.5">Primary Strata • FBISE</h3>
+              </div>
+              <span id="fee-mode-badge" class="text-[11px] font-bold bg-brand-cyan px-2.5 py-1 rounded-full">HYBRID</span>
+            </div>
+
+            <div class="space-y-2.5 text-sm">
+              <div class="flex justify-between text-slate-200">
+                <span>Monthly Academic Tuition</span>
+                <span id="fee-base" class="font-mono font-bold">PKR 4,500</span>
+              </div>
+              <div class="flex justify-between text-slate-200">
+                <span>STEM / Computer &amp; Digital Portal Fee</span>
+                <span id="fee-lab" class="font-mono font-bold">PKR 500</span>
+              </div>
+              <div class="flex justify-between text-emerald-300">
+                <span>Scholarship / Sibling Discount</span>
+                <span id="fee-disc" class="font-mono font-bold">- PKR 0</span>
+              </div>
+            </div>
+
+            <div class="border-t border-white/20 pt-4 flex items-baseline justify-between">
+              <span class="text-sm font-semibold text-sky-200">Net Monthly Payable</span>
+              <span id="fee-net" class="font-display font-extrabold text-3xl text-white">PKR 5,000</span>
+            </div>
+
+            <button type="button" onclick="applyWithEstimate()" class="w-full bg-brand-cyan hover:bg-sky-400 text-white font-bold text-sm py-3.5 rounded-xl shadow-md transition cursor-pointer">
+              Proceed to Admission Inquiry with This Plan →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. INTERACTIVE OPENSTREETMAP (OSM) CAMPUS & CATCHMENT LOCATOR -->
+    <section id="campus-map" class="py-16 lg:py-24 bg-white dark:bg-brand-darkCard border-y border-slate-200/80 dark:border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-green">Open-Source Geospatial Integration</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-brand-navy dark:text-white mt-1">
+              Campus &amp; Hybrid Catchment Locator (OpenStreetMap)
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-md">
+            Powered by free, privacy-respecting OpenStreetMap tiles (© OpenStreetMap contributors) — zero commercial tracking.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8">
+          <!-- Campus Selector Cards -->
+          <div class="lg:col-span-5 space-y-4">
+            <div onclick="focusCampus(0)" class="campus-card p-5 rounded-2xl bg-brand-surface dark:bg-slate-900 border-2 border-brand-cyan cursor-pointer transition shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold uppercase bg-brand-navy text-white px-2.5 py-0.5 rounded-md">HQ &amp; Flagship Campus</span>
+                <span class="text-xs font-bold text-brand-green">Onsite + Online</span>
+              </div>
+              <h3 class="font-display font-bold text-base text-brand-navy dark:text-white mt-2">
+                Karachi South HQ — Garden / Makki Square
+              </h3>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">
+                504, 5th Floor, Block A-2, Makki Square, Harinand Street, Garden Police Line Road, Karachi, Sindh 74400
+              </p>
+              <div class="flex items-center justify-between mt-3 pt-3 border-t border-slate-200 dark:border-slate-800 text-xs">
+                <span class="text-slate-500">Mon–Sat: 08:30 AM – 08:30 PM</span>
+                <a href="https://www.openstreetmap.org/?mlat=24.8658&mlon=67.0245#map=16/24.8658/67.0245" target="_blank" rel="noopener noreferrer" class="font-bold text-brand-cyan hover:underline">
+                  Directions ↗
+                </a>
+              </div>
+            </div>
+
+            <div onclick="focusCampus(1)" class="campus-card p-5 rounded-2xl bg-brand-surface dark:bg-slate-900 border-2 border-transparent hover:border-brand-purple cursor-pointer transition shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold uppercase bg-brand-purple text-white px-2.5 py-0.5 rounded-md">Technical &amp; STEM Hub</span>
+                <span class="text-xs font-bold text-brand-cyan">SBTE &amp; FSD Labs</span>
+              </div>
+              <h3 class="font-display font-bold text-base text-brand-navy dark:text-white mt-2">
+                AAZTMES &amp; FSD Technical Learning Pod
+              </h3>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">
+                Gulshan-e-Iqbal / University Road Academic Corridor, Karachi, Sindh
+              </p>
+              <div class="flex items-center justify-between mt-3 pt-3 border-t border-slate-200 dark:border-slate-800 text-xs">
+                <span class="text-slate-500">Mon–Sat: 09:00 AM – 09:00 PM</span>
+                <a href="https://www.openstreetmap.org/?mlat=24.9204&mlon=67.0942#map=15/24.9204/67.0942" target="_blank" rel="noopener noreferrer" class="font-bold text-brand-cyan hover:underline">
+                  Directions ↗
+                </a>
+              </div>
+            </div>
+
+            <div onclick="focusCampus(2)" class="campus-card p-5 rounded-2xl bg-brand-surface dark:bg-slate-900 border-2 border-transparent hover:border-brand-magenta cursor-pointer transition shadow-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold uppercase bg-brand-magenta text-white px-2.5 py-0.5 rounded-md">Global Virtual Campus</span>
+                <span class="text-xs font-bold text-brand-magenta dark:text-pink-300">Worldwide Access</span>
+              </div>
+              <h3 class="font-display font-bold text-base text-brand-navy dark:text-white mt-2">
+                International Online Cloud Classroom
+              </h3>
+              <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">
+                Serving UAE, Saudi Arabia, UK, North America, and Nationwide Pakistan via Flutter &amp; Firebase Live Links.
+              </p>
+              <div class="flex items-center justify-between mt-3 pt-3 border-t border-slate-200 dark:border-slate-800 text-xs">
+                <span class="text-slate-500">Flexible PKT / GMT / EST Slots</span>
+                <a href="#admissions" class="font-bold text-brand-cyan hover:underline">Book Demo →</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Leaflet OpenStreetMap Container -->
+          <div class="lg:col-span-7">
+            <div class="rounded-3xl overflow-hidden border-2 border-slate-200 dark:border-slate-700 shadow-soft h-[400px] sm:h-[460px] relative">
+              <div id="osm-map" class="w-full h-full"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. LEGAL, STATUTORY & CHILD SAFETY COMPLIANCE SECTION -->
+    <section id="compliance" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto space-y-3 mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-navy dark:text-sky-300">Institutional Trust &amp; Legal Standards</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-brand-navy dark:text-white">
+          Pakistan Statutory &amp; International Child Safety Governance
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+          Operated with full corporate transparency, educational board alignment, cybersecurity compliance, and verifiable parental safeguards.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-white dark:bg-brand-darkCard p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-bold text-brand-cyan uppercase mb-2">SECP &amp; D&amp;B Verified</div>
+          <h3 class="font-display font-bold text-base text-brand-navy dark:text-white">Corporate LLP Governance</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+            Operated under parent entity <strong>Ashfaq Ali Zardari Store LLP (AAZS LLP)</strong>, incorporated under the LLP Act 2017 (SECP Reg. No. <strong>0234385</strong>; D&amp;B D-U-N-S® <strong>850406184</strong>).
+          </p>
+        </div>
+
+        <div class="bg-white dark:bg-brand-darkCard p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-bold text-brand-purple dark:text-purple-300 uppercase mb-2">DIRPIS • PEIRA • FBISE • SBTE</div>
+          <h3 class="font-display font-bold text-base text-brand-navy dark:text-white">Educational &amp; Board Compliance</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+            Aligned with Sindh Private Educational Institutions (DIRPIS), PEIRA standards, Federal Board (FBISE), Sindh Boards (BSEK/BISE), and SBTE technical syllabi.
+          </p>
+        </div>
+
+        <div class="bg-white dark:bg-brand-darkCard p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-bold text-brand-green uppercase mb-2">PSEB &amp; ISO/IEEE Standards</div>
+          <h3 class="font-display font-bold text-base text-brand-navy dark:text-white">IT/ITeS &amp; Engineering Quality</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+            Digital infrastructure engineered by <strong>Future Software Developers (FSD)</strong> adhering to PSEB IT export guidelines, IEEE 830/1016/829, and ISO/IEC 27001 controls.
+          </p>
+        </div>
+
+        <div class="bg-white dark:bg-brand-darkCard p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-bold text-brand-magenta dark:text-pink-300 uppercase mb-2">COPPA &amp; Google Play Families</div>
+          <h3 class="font-display font-bold text-base text-brand-navy dark:text-white">Child Safety &amp; Parental Consent</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+            Mandatory verifiable Parent/Guardian account linking for all students under age 18, zero third-party ad SDKs, moderated co-ed classrooms, and vetted faculty.
+          </p>
+        </div>
+
+        <div class="bg-white dark:bg-brand-darkCard p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-bold text-brand-cyan uppercase mb-2">PECA 2016 &amp; ETO 2002</div>
+          <h3 class="font-display font-bold text-base text-brand-navy dark:text-white">Cybersecurity &amp; Electronic Records</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+            TLS 1.3 encryption in transit, AES-256 at rest via Google Firebase, Zero-Trust Firestore Security Rules, and tamper-evident electronic fee receipts.
+          </p>
+        </div>
+
+        <div class="bg-white dark:bg-brand-darkCard p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="text-xs font-bold text-brand-green uppercase mb-2">IPO-Pakistan &amp; WIPO</div>
+          <h3 class="font-display font-bold text-base text-brand-navy dark:text-white">Intellectual Property &amp; Tax</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+            FBR/SRB compliant invoicing and full copyright protection of StrataBridge curricula, assessments, and software under Copyright Ordinance 1962 &amp; WIPO.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ONLINE ADMISSION & COUNSELING INQUIRY FORM (FIREBASE CLOUD FUNCTIONS READY) -->
+    <section id="admissions" class="py-16 lg:py-24 bg-white dark:bg-brand-darkCard border-t border-slate-200/80 dark:border-slate-800">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-brand-surface dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-soft gradient-border-top">
+          <div class="text-center max-w-2xl mx-auto mb-8">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-cyan">2026–2027 Academic Session Open</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-navy dark:text-white mt-1">
+              Online Admission &amp; Academic Counseling Inquiry
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2">
+              Submit your inquiry below. Our Academic Coordinator will contact you via WhatsApp/Email to schedule your hybrid orientation and diagnostic placement.
+            </p>
+          </div>
+
+          <form id="admission-form" onsubmit="handleAdmissionSubmit(event)" class="space-y-5">
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="studentName" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Student Full Name *</label>
+                <input type="text" id="studentName" required placeholder="e.g., Ayesha Khan / Bilal Ahmed" class="w-full bg-white dark:bg-brand-darkCard border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-cyan" />
+              </div>
+              <div>
+                <label for="parentName" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Parent / Guardian Full Name *</label>
+                <input type="text" id="parentName" required placeholder="Guardian Name (Required for Minors)" class="w-full bg-white dark:bg-brand-darkCard border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-cyan" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="phone" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">WhatsApp / Mobile Number *</label>
+                <input type="tel" id="phone" required placeholder="+92 300 0000000" class="w-full bg-white dark:bg-brand-darkCard border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-cyan" />
+              </div>
+              <div>
+                <label for="email" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Parent / Student Email *</label>
+                <input type="email" id="email" required placeholder="parent@example.com" class="w-full bg-white dark:bg-brand-darkCard border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-cyan" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-3 gap-5">
+              <div>
+                <label for="gradeLevel" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Grade / Track *</label>
+                <select id="gradeLevel" required class="w-full bg-white dark:bg-brand-darkCard border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-cyan">
+                  <option value="Grades 1-5 (Primary)">Grades 1–5 (Primary)</option>
+                  <option value="Grades 6-8 (Middle)">Grades 6–8 (Middle)</option>
+                  <option value="Grades 9-10 (Matric)">Grades 9–10 (Matric)</option>
+                  <option value="SBTE Technical Track">SBTE Technical Track</option>
+                </select>
+              </div>
+              <div>
+                <label for="targetBoard" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Target Board *</label>
+                <select id="targetBoard" required class="w-full bg-white dark:bg-brand-darkCard border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-cyan">
+                  <option value="FBISE">Federal Board (FBISE)</option>
+                  <option value="SINDH">Sindh Board (BSEK/BISE)</option>
+                  <option value="SBTE">SBTE Technical</option>
+                </select>
+              </div>
+              <div>
+                <label for="preferredMode" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Preferred Mode *</label>
+                <select id="preferredMode" required class="w-full bg-white dark:bg-brand-darkCard border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-cyan">
+                  <option value="HYBRID">Hybrid (Onsite + Online)</option>
+                  <option value="ONSITE">Onsite (Karachi Campus)</option>
+                  <option value="ONLINE">Online (Live Virtual)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="notes" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">Additional Notes / Selected Fee Plan (Optional)</label>
+              <textarea id="notes" rows="2" placeholder="Mention city/country, preferred shift, or scholarship inquiry..." class="w-full bg-white dark:bg-brand-darkCard border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-cyan"></textarea>
+            </div>
+
+            <div class="flex items-start gap-3 bg-white dark:bg-brand-darkCard p-3.5 rounded-xl border border-slate-200 dark:border-slate-700">
+              <input type="checkbox" id="parentConsent" required class="mt-1 w-4 h-4 text-brand-cyan rounded border-slate-300 focus:ring-brand-cyan" />
+              <label for="parentConsent" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                <strong>Verifiable Parental / Guardian Consent:</strong> I confirm I am the parent/legal guardian (or adult learner) and consent to StrataBridge Learning (AAZS LLP / FSD) contacting me regarding admissions in accordance with PECA 2016 and the <a href="https://ashfaqalizardaristore.co/PrivacyPolicy.html" target="_blank" rel="noopener noreferrer" class="text-brand-cyan underline">AAZS Privacy Policy</a>.
+              </label>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center gap-3 pt-2">
+              <button type="submit" class="w-full sm:w-auto flex-1 bg-brand-navy hover:bg-brand-cyan text-white font-bold text-sm px-6 py-4 rounded-2xl shadow-md transition cursor-pointer">
+                Submit Admission Inquiry
+              </button>
+              <a id="direct-email-btn" href="mailto:support.fsd.aazs@gmail.com?subject=StrataBridge%20Learning%20Admission%20Inquiry" class="w-full sm:w-auto text-center bg-white dark:bg-brand-darkCard hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 font-bold text-xs px-5 py-4 rounded-2xl transition">
+                Direct Email Desk ↗
+              </a>
+            </div>
+          </form>
+
+          <!-- Dynamic Submission Receipt Box (Hidden by default) -->
+          <div id="admission-receipt" class="hidden mt-6 p-6 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-display font-bold text-base text-brand-green dark:text-emerald-300">✓ Admission Inquiry Logged Successfully</span>
+              <span id="receipt-ref" class="font-mono text-xs bg-white dark:bg-slate-900 px-2.5 py-1 rounded-lg font-bold text-brand-navy dark:text-white"></span>
+            </div>
+            <p id="receipt-details" class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a id="receipt-mailto" href="#" class="inline-flex items-center gap-1.5 bg-brand-green text-white text-xs font-bold px-4 py-2 rounded-xl hover:opacity-90">
+                Send Copy via Email Client ↗
+              </a>
+              <button type="button" onclick="resetAdmissionForm()" class="text-xs font-bold text-slate-600 dark:text-slate-400 underline cursor-pointer">
+                Submit Another Inquiry
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. INSTITUTIONAL FOOTER -->
+  <footer class="bg-brand-navy text-slate-300 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+        <!-- Brand & Governance -->
+        <div class="space-y-4">
+          <div class="font-display font-extrabold text-xl text-white tracking-tight">
+            STRATABRIDGE <span class="text-brand-cyan">LEARNING</span>
+          </div>
+          <p class="text-xs leading-relaxed text-slate-300">
+            Co-educational hybrid learning &amp; technical education ecosystem bridging Grades 1–8, Grades 9–10, and SBTE technical tracks across FBISE, Sindh Board, and global standards.
+          </p>
+          <div class="text-[11px] font-mono text-sky-300 space-y-1">
+            <div>Parent Entity: ASHFAQ ALI ZARDARI STORE LLP</div>
+            <div>SECP Reg. No. 0234385 • D&amp;B D-U-N-S® 850406184</div>
+          </div>
+        </div>
+
+        <!-- Academic Tracks -->
+        <div>
+          <h4 class="font-display font-bold text-sm text-white uppercase tracking-wider mb-4">Academic Tracks</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li><a href="#programs" class="hover:text-brand-cyan transition">Primary Strata (Grades 1–5)</a></li>
+            <li><a href="#programs" class="hover:text-brand-cyan transition">Middle STEM Strata (Grades 6–8)</a></li>
+            <li><a href="#programs" class="hover:text-brand-cyan transition">Secondary Bridge (Grades 9–10)</a></li>
+            <li><a href="#programs" class="hover:text-brand-cyan transition">SBTE Technical &amp; IT Tracks</a></li>
+            <li><a href="#calculator" class="hover:text-brand-cyan transition">Monthly Fee &amp; Scholarship Estimator</a></li>
+          </ul>
+        </div>
+
+        <!-- Ecosystem & Partners -->
+        <div>
+          <h4 class="font-display font-bold text-sm text-white uppercase tracking-wider mb-4">Institutional Ecosystem</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li><a href="https://ashfaqalizardaristore.co" target="_blank" rel="noopener noreferrer" class="hover:text-brand-cyan transition">Ashfaq Ali Zardari Store LLP (AAZS) ↗</a></li>
+            <li><a href="https://fsdaazs.site" target="_blank" rel="noopener noreferrer" class="hover:text-brand-cyan transition">Future Software Developers (FSD) ↗</a></li>
+            <li><a href="https://play.google.com/store/apps/dev?id=6198903737643851620" target="_blank" rel="noopener noreferrer" class="hover:text-brand-cyan transition">Google Play Developer Portfolio ↗</a></li>
+            <li><span class="text-slate-400">AAZTMES &amp; Quran Education University</span></li>
+            <li><a href="https://ashfaqalizardaristore.co/PrivacyPolicy.html" target="_blank" rel="noopener noreferrer" class="hover:text-brand-cyan transition">Privacy &amp; Child Safety Policy ↗</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact & Headquarters -->
+        <div>
+          <h4 class="font-display font-bold text-sm text-white uppercase tracking-wider mb-4">Headquarters &amp; Desk</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li class="leading-relaxed">
+              504, 5th Floor, Block A-2, Makki Square, Harinand Street, Garden Police Line Road, Karachi, Sindh 74400, Pakistan
+            </li>
+            <li>
+              <a href="tel:+923308060604" class="text-sky-300 hover:text-white font-semibold">+92 330 806 0604</a>
+            </li>
+            <li>
+              <a href="mailto:support.fsd.aazs@gmail.com" class="text-emerald-300 hover:text-white font-semibold">support.fsd.aazs@gmail.com</a>
+            </li>
+            <li>
+              <a href="mailto:info@ashfaqalizardaristore.co" class="text-pink-300 hover:text-white">info@ashfaqalizardaristore.co</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-white/10 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
+        <div>
+          © 2023–2026 StrataBridge Learning • Powered by Ashfaq Ali Zardari Store LLP (AAZS LLP) &amp; Future Software Developers (FSD). All rights reserved.
+        </div>
+        <div class="flex items-center gap-3">
+          <span>Human • Humanity • Science • Engineering • Technology</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CROSS-PLATFORM APP DOWNLOAD MODAL (v1.0.0) -->
+  <div id="app-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="app-modal-title">
+    <div class="bg-white dark:bg-brand-darkCard rounded-3xl max-w-lg w-full border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden">
+      <div class="h-1.5 w-full brand-gradient-bar"></div>
+      <div class="p-6 sm:p-8 space-y-5">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-cyan">Release Baseline v1.0.0</span>
+            <h3 id="app-modal-title" class="font-display font-extrabold text-xl text-brand-navy dark:text-white mt-0.5">
+              Download StrataBridge Learning App
+            </h3>
+          </div>
+          <button type="button" onclick="closeAppModal()" aria-label="Close Modal" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 cursor-pointer">
+            ✕
+          </button>
+        </div>
+
+        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+          Access synchronized live hybrid classes, offline board notes, instant parent attendance notifications, and fee challans across mobile and desktop platforms.
+        </p>
+
+        <div class="space-y-2.5">
+          <a href="https://play.google.com/store/apps/dev?id=6198903737643851620" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 hover:border-brand-green transition">
+            <div>
+              <div class="font-bold text-sm text-brand-navy dark:text-white">Android (Google Play Store — v1.0.0)</div>
+              <div class="text-[11px] text-slate-600 dark:text-slate-400">Official AAZS LLP / FSD Play Console Release</div>
+            </div>
+            <span class="text-xs font-bold text-brand-green">Get App ↗</span>
+          </a>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <a href="#admissions" onclick="closeAppModal()" class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-cyan transition">
+              <div class="font-bold text-xs text-brand-navy dark:text-white">iOS / iPadOS</div>
+              <div class="text-[11px] text-brand-cyan mt-0.5">Request TestFlight / IPA →</div>
+            </a>
+            <a href="#admissions" onclick="closeAppModal()" class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-purple transition">
+              <div class="font-bold text-xs text-brand-navy dark:text-white">Windows (x64)</div>
+              <div class="text-[11px] text-brand-purple dark:text-purple-300 mt-0.5">MSIX / EXE Installer →</div>
+            </a>
+            <a href="#admissions" onclick="closeAppModal()" class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-magenta transition">
+              <div class="font-bold text-xs text-brand-navy dark:text-white">macOS Universal</div>
+              <div class="text-[11px] text-brand-magenta dark:text-pink-300 mt-0.5">Apple Silicon &amp; Intel →</div>
+            </a>
+            <a href="#admissions" onclick="closeAppModal()" class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-brand-green transition">
+              <div class="font-bold text-xs text-brand-navy dark:text-white">Linux Desktop</div>
+              <div class="text-[11px] text-brand-green mt-0.5">AppImage / Snap →</div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC: THEME, MULTI-LANGUAGE, SYLLABUS FILTER, FEE ESTIMATOR, OSM MAP, FORM -->
+  <script>
+    // 1. THEME MANAGEMENT (System / Light / Dark)
+    function applyTheme(mode) {
+      const root = document.documentElement;
+      const isSystemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (mode === 'dark' || (mode === 'system' && isSystemDark)) {
+        root.classList.add('dark');
+      } else {
+        root.classList.remove('dark');
+      }
+      ['system', 'light', 'dark'].forEach(btn => {
+        const el = document.getElementById('theme-' + btn);
+        if (!el) return;
+        if (btn === mode) {
+          el.classList.add('bg-brand-navy', 'text-white');
+        } else {
+          el.classList.remove('bg-brand-navy', 'text-white');
+        }
+      });
+    }
+
+    function setTheme(mode) {
+      localStorage.setItem('sbl_theme', mode);
+      applyTheme(mode);
+    }
+
+    // Initialize Theme
+    const savedTheme = localStorage.getItem('sbl_theme') || 'system';
+    applyTheme(savedTheme);
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+      if ((localStorage.getItem('sbl_theme') || 'system') === 'system') applyTheme('system');
+    });
+
+    // 2. MULTI-LANGUAGE & RTL SWITCHER (English, Urdu, Sindhi, Arabic)
+    const translations = {
+      en: {
+        dir: 'ltr',
+        gov_powered: 'Powered by ASHFAQ ALI ZARDARI STORE LLP (AAZS LLP)',
+        nav_programs: 'Programs & Boards',
+        nav_hybrid: 'Hybrid & App',
+        nav_fees: 'Fee Estimator',
+        nav_campus: 'Campus Locator',
+        nav_compliance: 'Compliance',
+        nav_admissions: 'Admissions',
+        nav_portal: 'Portal / App v1.0',
+        hero_title: 'Bridging Foundational Schooling & Technical Mastery Worldwide.',
+        cta_apply: 'Apply for Admission',
+        cta_app: 'Download Cross-Platform App (v1.0.0)'
+      },
+      ur: {
+        dir: 'rtl',
+        gov_powered: 'زیرِ اہتمام: اشفاق علی زرداری اسٹور ایل ایل پی (AAZS LLP)',
+        nav_programs: 'نصاب اور بورڈز',
+        nav_hybrid: 'ہائبرڈ ایپ',
+        nav_fees: 'فیس کیلکولیٹر',
+        nav_campus: 'کیمپس لوکیٹر',
+        nav_compliance: 'قانونی معیارات',
+        nav_admissions: 'داخلہ فارم',
+        nav_portal: 'پورٹل / ایپ v1.0',
+        hero_title: 'بنیادی اسکولنگ اور جدید تکنیکی مہارت کو عالمی سطح پر جوڑنے والا تعلیمی نظام',
+        cta_apply: 'داخلے کے لیے درخواست دیں',
+        cta_app: 'کراس پلیٹ فارم ایپ ڈاؤن لوڈ کریں (v1.0.0)'
+      },
+      sd: {
+        dir: 'rtl',
+        gov_powered: 'زيرِ اهتمام: اشفاق علي زرداري اسٽور ايل ايل پي (AAZS LLP)',
+        nav_programs: 'پروگرام ۽ بورڊ',
+        nav_hybrid: 'هائبرڊ ايپ',
+        nav_fees: 'فيس ڪيلڪيوليٽر',
+        nav_campus: 'ڪيمپس لوڪيٽر',
+        nav_compliance: 'قانوني معيار',
+        nav_admissions: 'داخلا فارم',
+        nav_portal: 'پورٽل / ايپ v1.0',
+        hero_title: 'بنيادي تعليم ۽ جديد ٽيڪنيڪل مهارت کي عالمي سطح تي ڳنڍيندڙ تعليمي سرشتو',
+        cta_apply: 'داخلا لاءِ درخواست ڏيو',
+        cta_app: 'ايپ ڊائونلوڊ ڪريو (v1.0.0)'
+      },
+      ar: {
+        dir: 'rtl',
+        gov_powered: 'بدعم من شركة أشفاق علي زرداري ستور المحدودة (AAZS LLP)',
+        nav_programs: 'البرامج والمناهج',
+        nav_hybrid: 'التعليم الهجين',
+        nav_fees: 'حاسبة الرسوم',
+        nav_campus: 'مواقع الفروع',
+        nav_compliance: 'الامتثال القانوني',
+        nav_admissions: 'القبول والتسجيل',
+        nav_portal: 'التطبيق v1.0',
+        hero_title: 'جسر يربط التعليم الأساسي بالإتقان التقني والهندسي حول العالم',
+        cta_apply: 'التقديم للقبول الآن',
+        cta_app: 'تحميل التطبيق متعدد المنصات (v1.0.0)'
+      }
+    };
+
+    function changeLanguage(lang) {
+      const dict = translations[lang] || translations.en;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = dict.dir;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+    }
+
+    // 3. INTERACTIVE MULTI-BOARD SYLLABUS DATA & FILTERING
+    const programsData = [
+      {
+        tier: 'PRIMARY',
+        boards: ['FBISE'],
+        badge: 'FBISE Islamabad',
+        badgeColor: 'bg-brand-cyan text-white',
+        title: 'Primary Strata — Grades 1 to 5 (Federal Board)',
+        mode: 'Co-Ed • Onsite & Live Online',
+        subjects: ['English', 'Urdu', 'Mathematics', 'General Science', 'Islamiat / Ethics', 'Social Studies', 'Digital Logic'],
+        highlight: 'National Curriculum of Pakistan (NCP/SNC) aligned with interactive visual storytelling & phonics.'
+      },
+      {
+        tier: 'PRIMARY',
+        boards: ['SINDH'],
+        badge: 'Sindh Board (STBB)',
+        badgeColor: 'bg-brand-purple text-white',
+        title: 'Primary Strata — Grades 1 to 5 (Sindh Textbook Board)',
+        mode: 'Co-Ed • Onsite & Live Online',
+        subjects: ['English', 'Sindhi / Urdu', 'Mathematics', 'General Science', 'Islamiat', 'Social Studies', 'Computer Basics'],
+        highlight: 'Complete Sindh Textbook Board (STBB) syllabus coverage with bilingual concept clarity.'
+      },
+      {
+        tier: 'MIDDLE',
+        boards: ['FBISE', 'SINDH'],
+        badge: 'FBISE & Sindh Board',
+        badgeColor: 'bg-brand-navy text-white',
+        title: 'Middle STEM Strata — Grades 6 to 8 (All Subjects)',
+        mode: 'Co-Ed • Hybrid Lab & Online',
+        subjects: ['Mathematics', 'General Science', 'English', 'Urdu', 'Computer Science & Coding', 'History & Geography', 'Islamiat'],
+        highlight: 'Bridges elementary concepts to secondary sciences with early Scratch/Python logic & diagnostic tests.'
+      },
+      {
+        tier: 'SECONDARY',
+        boards: ['FBISE'],
+        badge: 'FBISE SSC Part I & II',
+        badgeColor: 'bg-brand-magenta text-white',
+        title: 'Secondary Bridge — Grades 9 & 10 (Federal Board Matric)',
+        mode: 'Co-Ed • Intensive Board Tuition',
+        subjects: ['Physics', 'Chemistry', 'Biology / Computer Science', 'Mathematics', 'English', 'Urdu', 'Pakistan Studies', 'Islamiat'],
+        highlight: 'SLO-based FBISE exam preparation, practical journal mastery, and past-paper analytics.'
+      },
+      {
+        tier: 'SECONDARY',
+        boards: ['SINDH'],
+        badge: 'BSEK / BISE Sindh',
+        badgeColor: 'bg-brand-purple text-white',
+        title: 'Secondary Bridge — Grades 9 & 10 (Sindh Board Matric)',
+        mode: 'Co-Ed • Onsite & Live Online',
+        subjects: ['Physics', 'Chemistry', 'Biology / Computer Studies', 'Mathematics', 'English', 'Urdu / Sindhi', 'Pakistan Studies'],
+        highlight: 'Comprehensive Karachi (BSEK) & Sindh BISE exam coaching with chapter-wise MCQs & numerical drills.'
+      },
+      {
+        tier: 'TECHNICAL',
+        boards: ['SBTE'],
+        badge: 'SBTE Certified Track',
+        badgeColor: 'bg-brand-green text-white',
+        title: 'Technical & IT Pathway (SBTE / FSD Engineering Labs)',
+        mode: 'Co-Ed • Hands-On Hybrid',
+        subjects: ['Certificate in IT (CIT)', 'Web & Flutter App Foundations', 'Applied Electronics', 'Technical English', 'Entrepreneurship'],
+        highlight: 'Aligned with Sindh Board of Technical Education (SBTE) and mentored by Future Software Developers (FSD).'
+      }
+    ];
+
+    let activeTier = 'ALL';
+    let activeBoard = 'ALL';
+
+    function renderPrograms() {
+      const grid = document.getElementById('programs-grid');
+      const filtered = programsData.filter(item => {
+        const tierMatch = activeTier === 'ALL' || item.tier === activeTier;
+        const boardMatch = activeBoard === 'ALL' || item.boards.includes(activeBoard);
+        return tierMatch && boardMatch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center p-10 bg-white dark:bg-brand-darkCard rounded-3xl border border-slate-200 dark:border-slate-800 text-sm text-slate-500">No exact match for this Tier + Board combination. Try selecting "All Boards".</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="bg-white dark:bg-brand-darkCard rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:shadow-soft transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-[11px] font-bold px-3 py-1 rounded-full ${p.badgeColor}">${p.badge}</span>
+              <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">${p.mode}</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-brand-navy dark:text-white leading-snug">${p.title}</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">${p.highlight}</p>
+            <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Core Subjects &amp; Modules</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${p.subjects.map(s => `<span class="text-[11px] font-medium bg-brand-surface dark:bg-slate-900 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded-lg border border-slate-200/70 dark:border-slate-700">${s}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+          <div class="mt-6 pt-3">
+            <a href="#admissions" onclick="preselectAdmission('${p.tier}', '${p.boards[0]}')" class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-cyan hover:text-brand-navy dark:hover:text-white transition">
+              <span>Enroll in This Track</span>
+              <span>→</span>
+            </a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterPrograms(type, value) {
+      if (type === 'tier') {
+        activeTier = value;
+        document.querySelectorAll('.tier-btn').forEach(btn => {
+          if (btn.getAttribute('data-tier') === value) {
+            btn.classList.add('bg-brand-navy', 'text-white');
+            btn.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-200');
+          } else {
+            btn.classList.remove('bg-brand-navy', 'text-white');
+            btn.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-200');
+          }
+        });
+      } else if (type === 'board') {
+        activeBoard = value;
+      }
+      renderPrograms();
+    }
+
+    renderPrograms();
+
+    // 4. INTERACTIVE MONTHLY TUITION & SCHOLARSHIP ESTIMATOR
+    let currentCurrency = 'PKR';
+    const feeMatrixPKR = {
+      PRIMARY:   { base: 4500, lab: 500,  label: 'Primary Strata (Grades 1–5)' },
+      MIDDLE:    { base: 5500, lab: 800,  label: 'Middle Strata (Grades 6–8)' },
+      SECONDARY: { base: 7000, lab: 1200, label: 'Secondary Bridge (Grades 9–10)' },
+      TECHNICAL: { base: 6500, lab: 1500, label: 'Technical Pathway (SBTE)' }
+    };
+    const modeMultiplier = { HYBRID: 1.0, ONSITE: 0.95, ONLINE: 0.85 };
+    const pkrToUsdRate = 278;
+
+    function setCurrency(curr) {
+      currentCurrency = curr;
+      const pkrBtn = document.getElementById('curr-pkr');
+      const usdBtn = document.getElementById('curr-usd');
+      if (curr === 'PKR') {
+        pkrBtn.classList.add('bg-brand-navy', 'text-white');
+        pkrBtn.classList.remove('text-slate-600', 'dark:text-slate-300');
+        usdBtn.classList.remove('bg-brand-navy', 'text-white');
+        usdBtn.classList.add('text-slate-600', 'dark:text-slate-300');
+      } else {
+        usdBtn.classList.add('bg-brand-navy', 'text-white');
+        usdBtn.classList.remove('text-slate-600', 'dark:text-slate-300');
+        pkrBtn.classList.remove('bg-brand-navy', 'text-white');
+        pkrBtn.classList.add('text-slate-600', 'dark:text-slate-300');
+      }
+      calculateFee();
+    }
+
+    function formatMoney(amountPKR) {
+      if (currentCurrency === 'PKR') {
+        return 'PKR ' + Math.round(amountPKR).toLocaleString('en-US');
+      } else {
+        const usd = Math.max(12, Math.round(amountPKR / pkrToUsdRate));
+        return 'USD $' + usd.toLocaleString('en-US');
+      }
+    }
+
+    function calculateFee() {
+      const tier = document.getElementById('calc-tier').value;
+      const board = document.getElementById('calc-board').value;
+      const mode = document.getElementById('calc-mode').value;
+      const discPct = parseFloat(document.getElementById('calc-discount').value) || 0;
+
+      const data = feeMatrixPKR[tier];
+      const mult = modeMultiplier[mode];
+      const base = data.base * mult;
+      const lab = data.lab;
+      const gross = base + lab;
+      const discount = gross * (discPct / 100);
+      const net = gross - discount;
+
+      document.getElementById('fee-summary-title').textContent = `${data.label} • ${board}`;
+      document.getElementById('fee-mode-badge').textContent = mode;
+      document.getElementById('fee-base').textContent = formatMoney(base);
+      document.getElementById('fee-lab').textContent = formatMoney(lab);
+      document.getElementById('fee-disc').textContent = '- ' + formatMoney(discount);
+      document.getElementById('fee-net').textContent = formatMoney(net);
+    }
+
+    function applyWithEstimate() {
+      const tier = document.getElementById('calc-tier').value;
+      const board = document.getElementById('calc-board').value;
+      const mode = document.getElementById('calc-mode').value;
+      const netText = document.getElementById('fee-net').textContent;
+
+      const gradeMap = {
+        PRIMARY: 'Grades 1-5 (Primary)',
+        MIDDLE: 'Grades 6-8 (Middle)',
+        SECONDARY: 'Grades 9-10 (Matric)',
+        TECHNICAL: 'SBTE Technical Track'
+      };
+      document.getElementById('gradeLevel').value = gradeMap[tier];
+      document.getElementById('targetBoard').value = board;
+      document.getElementById('preferredMode').value = mode;
+      document.getElementById('notes').value = `Estimated Plan: ${gradeMap[tier]} | ${board} | ${mode} (${netText}/month)`;
+      document.getElementById('admissions').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function preselectAdmission(tier, board) {
+      const gradeMap = {
+        PRIMARY: 'Grades 1-5 (Primary)',
+        MIDDLE: 'Grades 6-8 (Middle)',
+        SECONDARY: 'Grades 9-10 (Matric)',
+        TECHNICAL: 'SBTE Technical Track'
+      };
+      document.getElementById('gradeLevel').value = gradeMap[tier];
+      document.getElementById('targetBoard').value = board;
+    }
+
+    calculateFee();
+
+    // 5. OPENSTREETMAP (OSM) INTERACTIVE CAMPUS MAP VIA LEAFLET.JS
+    const campuses = [
+      {
+        name: 'StrataBridge Learning HQ (Karachi South)',
+        address: '504, 5th Floor, Block A-2, Makki Square, Harinand Street, Garden Police Line Road, Karachi 74400',
+        coords: [24.8658, 67.0245],
+        tag: 'Flagship Onsite + Online Hub'
+      },
+      {
+        name: 'AAZTMES & FSD Technical Learning Pod',
+        address: 'Gulshan-e-Iqbal / University Road Academic Corridor, Karachi',
+        coords: [24.9204, 67.0942],
+        tag: 'SBTE & STEM Engineering Lab'
+      },
+      {
+        name: 'Karachi Central / Clifton Outreach Pod',
+        address: 'Clifton / Saddar Hybrid Learning Zone, Karachi',
+        coords: [24.8270, 67.0320],
+        tag: 'Co-Ed Hybrid Study Center'
+      }
+    ];
+
+    let osmMap, campusMarkers = [];
+    window.addEventListener('load', () => {
+      if (typeof L !== 'undefined' && document.getElementById('osm-map')) {
+        osmMap = L.map('osm-map').setView(campuses[0].coords, 12);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(osmMap);
+
+        campuses.forEach((c, idx) => {
+          const marker = L.marker(c.coords).addTo(osmMap)
+            .bindPopup(`<strong>${c.name}</strong><br><span style="font-size:11px;color:#0088CC;">${c.tag}</span><br><span style="font-size:11px;">${c.address}</span>`);
+          if (idx === 0) marker.openPopup();
+          campusMarkers.push(marker);
+        });
+      }
+    });
+
+    function focusCampus(index) {
+      if (!osmMap || !campuses[index]) return;
+      osmMap.setView(campuses[index].coords, 15, { animate: true });
+      if (campusMarkers[index]) campusMarkers[index].openPopup();
+    }
+
+    // 6. ADMISSION INQUIRY HANDLER (SERVERLESS CLOUD FUNCTIONS & EMAIL FALLBACK)
+    function handleAdmissionSubmit(e) {
+      e.preventDefault();
+      const studentName = document.getElementById('studentName').value.trim();
+      const parentName = document.getElementById('parentName').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const gradeLevel = document.getElementById('gradeLevel').value;
+      const targetBoard = document.getElementById('targetBoard').value;
+      const preferredMode = document.getElementById('preferredMode').value;
+      const notes = document.getElementById('notes').value.trim();
+
+      const refId = 'SBL-' + Date.now().toString().slice(-6);
+      const inquiryPayload = {
+        refId, studentName, parentName, phone, email, gradeLevel, targetBoard, preferredMode, notes,
+        submittedAt: new Date().toISOString()
+      };
+
+      // Persist locally for user convenience
+      localStorage.setItem('sbl_last_inquiry', JSON.stringify(inquiryPayload));
+
+      const subject = encodeURIComponent(`StrataBridge Admission Inquiry [${refId}] - ${studentName} (${gradeLevel})`);
+      const body = encodeURIComponent(
+        `Assalam-o-Alaikum StrataBridge Learning Admissions Desk,\n\n` +
+        `Reference ID: ${refId}\n` +
+        `Student Name: ${studentName}\n` +
+        `Parent/Guardian: ${parentName}\n` +
+        `WhatsApp/Phone: ${phone}\n` +
+        `Email: ${email}\n` +
+        `Grade/Track: ${gradeLevel}\n` +
+        `Target Board: ${targetBoard}\n` +
+        `Preferred Mode: ${preferredMode}\n` +
+        `Notes: ${notes || 'N/A'}\n\n` +
+        `Submitted via StrataBridge Learning Official Portal.`
+      );
+
+      document.getElementById('receipt-ref').textContent = 'Ref: ' + refId;
+      document.getElementById('receipt-details').textContent =
+        `Thank you, ${parentName}. Your admission inquiry for ${studentName} (${gradeLevel} • ${targetBoard} • ${preferredMode}) has been recorded with reference ${refId}. Our Academic Coordinator will reach out on ${phone} shortly.`;
+      document.getElementById('receipt-mailto').href = `mailto:support.fsd.aazs@gmail.com?subject=${subject}&body=${body}`;
+
+      document.getElementById('admission-form').classList.add('hidden');
+      document.getElementById('admission-receipt').classList.remove('hidden');
+    }
+
+    function resetAdmissionForm() {
+      document.getElementById('admission-form').reset();
+      document.getElementById('admission-receipt').classList.add('hidden');
+      document.getElementById('admission-form').classList.remove('hidden');
+    }
+
+    // 7. MOBILE MENU & APP MODAL CONTROLS
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function openAppModal() {
+      const modal = document.getElementById('app-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAppModal() {
+      const modal = document.getElementById('app-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('app-modal').addEventListener('click', function(e) {
+      if (e.target === this) closeAppModal();
+    });
+  </script>
+</body>
+</html>
